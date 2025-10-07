@@ -1,0 +1,21 @@
+from flask import Flask ,redder_template,request
+import feedparser
+app = Flask(__name__)
+
+RSS_FEED = {
+    'yahoo': 'https://news.yahoo.com/rss/',
+    'HACKERNEWS': 'https://news.ycombinator.com/rss',
+    'WALLSTREET': 'https://feeds.a.dj.com/rss/RSSMarketsMain.xml,',
+    'CNBC': 'https://www.cnbc.com/id/100003114/device/rss/rss.html'
+}
+
+
+@app.route('/')
+def index():
+    articles = []
+    for source,feed in RSS_FEED.ITEM():
+        PARSED_FEED = feedparser.parse(feed)
+        entries = [(source,entry) for entry in PARSED_FEED.entries]
+        articles.extend(entries)
+
+
