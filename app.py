@@ -18,4 +18,11 @@ def index():
         entries = [(source,entry) for entry in PARSED_FEED.entries]
         articles.extend(entries)
 
+    result = [article for article in articles if query.lower() in article[1].title.lower()]    
+
+    return render_template(template_name_or_list:'search_results.html',articles=results,query=query)
+
+
+if __name__=='__main__':
+    app.run(debug=True)
 
